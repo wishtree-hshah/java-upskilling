@@ -1,5 +1,6 @@
 package com.example.controller;
 
+import com.example.exception.ResourceNotFoundException;
 import com.example.service.GreetingService;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,5 +17,10 @@ public class GreetingController {
     @GetMapping("/{name}")
     public String greet(@PathVariable String name) {
         return greetingService.greet(name);
+    }
+
+    @GetMapping("/test")
+    public String testEndpoint() {
+        throw new ResourceNotFoundException("Resource not found!");
     }
 }
